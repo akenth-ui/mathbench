@@ -1,0 +1,15 @@
+{
+  "name": "mathbench",
+  "version": "1.0.0",
+  "description": "Generated math practice, personalized homework, and mastery-based quizzes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=22.5.0" },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0"
+  }
+}

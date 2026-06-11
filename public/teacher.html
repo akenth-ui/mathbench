@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathBench — Teacher</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="wordmark">Math<span class="tick">Bench</span> <span class="muted" style="font-weight:400">· Teacher</span></div>
+  <div class="row">
+    <span class="who" id="who"></span>
+    <button class="btn ghost small" onclick="signOut()">Sign out</button>
+  </div>
+</div>
+<div class="shell">
+  <div class="tabs" role="tablist">
+    <button data-tab="assignments" class="active">Assignments</button>
+    <button data-tab="mastery">Mastery grid</button>
+    <button data-tab="roster">Students</button>
+    <button data-tab="topics">Topic library</button>
+    <button data-tab="settings">Settings</button>
+  </div>
+  <div id="app" aria-live="polite"></div>
+</div>
+<script src="shared.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>

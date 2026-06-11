@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathBench — Sign in</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="wordmark">Math<span class="tick">Bench</span></div>
+    <p class="sub">Practice, homework, and mastery for our class.</p>
+    <form id="loginForm">
+      <div>
+        <label class="field" for="u">Username</label>
+        <input id="u" type="text" autocomplete="username" autocapitalize="none" required>
+      </div>
+      <div>
+        <label class="field" for="p">Password</label>
+        <input id="p" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="error" id="err" role="alert"></div>
+      <button class="btn blue" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+<script src="shared.js"></script>
+<script>
+(async () => {
+  const me = await api('/api/me');
+  if (me.role === 'teacher') location.href = 'teacher.html';
+  if (me.role === 'student') location.href = 'student.html';
+})();
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('err'); err.textContent = '';
+  try {
+    const r = await api('/api/login', { username: u.value, password: p.value });
+    location.href = r.role === 'teacher' ? 'teacher.html' : 'student.html';
+  } catch (ex) { err.textContent = ex.message; }
+});
+</script>
+</body>
+</html>
